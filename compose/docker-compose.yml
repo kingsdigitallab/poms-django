@@ -1,8 +1,8 @@
-name: 'poms_openstack'
+name: "poms_openstack"
 
 services:
   nginx-proxy:
-    image: nginxproxy/nginx-proxy:1.10
+    image: nginxproxy/nginx-proxy:1.11.7
     restart: unless-stopped
     ports:
       - "80:80"
@@ -41,10 +41,12 @@ services:
       [
         "/usr/local/bin/gunicorn",
         "poms.wsgi",
-        "--bind", "0.0.0.0:8000",
+        "--bind",
+        "0.0.0.0:8000",
         "--chdir=/app",
-        "--timeout", "180",
-        "--forwarded-allow-ips='*'"
+        "--timeout",
+        "180",
+        "--forwarded-allow-ips='*'",
       ]
     container_name: poms_liv
     env_file:
